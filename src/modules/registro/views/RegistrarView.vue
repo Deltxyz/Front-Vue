@@ -5,13 +5,13 @@
         <Form :validation-schema="schema" @submit="onSubmit">
             <div class="form">
                 <label for="nombre">Nombre</label>
-                <Field type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre"/>
+                <Field v-model="nombre" type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre"/>
                 <ErrorMessage name="nombre"></ErrorMessage>
             </div>
 
             <div class="form">
                 <label for="email">Correo</label>
-                <Field type="email"id="email" name="email" placeholder="Ingrese su email"/>
+                <Field v-model="email" type="email"id="email" name="email" placeholder="Ingrese su email"/>
                 <ErrorMessage name="email"></ErrorMessage>
             </div>
 
@@ -29,8 +29,16 @@
 <script setup>
 import { Form, Field, ErrorMessage} from 'vee-validate';
 import { schema } from '../schemas/validationSchema';
+import { useRegistrarStore } from '../stores/registrarStore'
+import { ref } from 'vue';
+
+const registrarStore = useRegistrarStore();
+const nombre = ref('');
+const email = ref('');
 
 const onSubmit = (values) => {
+    registrarStore.guardarRegistro(nombre.value, email.value);
+
   alert('Formulario enviado correctamente: ' + JSON.stringify(values));
 };
 
