@@ -1,7 +1,10 @@
 <template>
+<Header :mensaje="texto" ></Header>
 <div class="container">
     <SideBar></SideBar>
     <div class="content">
+        <input v-model="texto" type="text" >
+        {{ texto }}
         <RouterView>
             
         </RouterView>
@@ -13,7 +16,10 @@
 
 <script setup>
 import SideBar from '@/components/SideBar.vue';
+import Header from '@/components/Header.vue';
+import { ref } from 'vue';
 
+const texto = ref('');
 </script>
 
 <style>
